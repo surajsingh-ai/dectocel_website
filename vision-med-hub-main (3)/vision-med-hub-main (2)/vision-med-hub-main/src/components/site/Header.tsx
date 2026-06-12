@@ -34,8 +34,8 @@ export function Header() {
               <Link
                 key={l.to}
                 to={l.to}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                activeProps={{ className: "text-foreground" }}
+                className="text-base font-bold text-black transition-colors hover:text-cyan-glow"
+                activeProps={{ className: "text-black" }}
               >
                 {l.label}
               </Link>
@@ -65,8 +65,8 @@ export function Header() {
                   key={l.to}
                   to={l.to}
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
-                  activeProps={{ className: "text-foreground" }}
+                  className="rounded-lg px-3 py-2 text-base font-bold text-black hover:bg-foreground/5 hover:text-cyan-glow"
+                  activeProps={{ className: "text-black" }}
                 >
                   {l.label}
                 </Link>

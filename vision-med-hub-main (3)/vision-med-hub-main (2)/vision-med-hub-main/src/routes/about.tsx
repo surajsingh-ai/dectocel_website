@@ -25,23 +25,14 @@ export const Route = createFileRoute("/about")({
 
 const tests = [
   {
-    name: "Dr. Aarav Mehta",
-    role: "Chief Radiologist, MedCore Hospital",
     quote:
       "Dectrocel cut our turnaround time in half while raising confidence in chest X-ray reads.",
-    initials: "AM",
   },
   {
-    name: "Dr. Sara Lin",
-    role: "Director, BioScan Diagnostics",
     quote: "Seamless PACS integration and the most accurate nodule detection we've evaluated.",
-    initials: "SL",
   },
   {
-    name: "Rohan Verma",
-    role: "COO, NovaCare Network",
     quote: "Scaling teleradiology across regions became viable thanks to Dectrocel's AI triage.",
-    initials: "RV",
   },
 ];
 
@@ -49,22 +40,6 @@ const technicalTeam = [
   { initials: "SS", name: "Saumya Shukla", role: "CEO, Dectrocel" },
   { initials: "AS", name: "Dr. Ankit Shukla", role: "Technical Director, Dectrocel" },
   { initials: "NM", name: "Nikhil Mishra", role: "CTO, Dectrocel" },
-];
-
-const clinicalTeam = [
-  { initials: "RG", name: "Dr. Randeep Guleria", role: "Ex. Director, AIIMS New Delhi" },
-  {
-    initials: "AN",
-    name: "Dr. Alok Nath",
-    role: "Professor & Head of Department, SGPGI Hospital, Lucknow",
-  },
-  { initials: "ZH", name: "Dr. Zia Hashim", role: "Professor, SGPGI Hospital, Lucknow" },
-  { initials: "AK", name: "Dr. Ajmal Khan", role: "Professor, SGPGI Hospital, Lucknow" },
-  {
-    initials: "PA",
-    name: "Dr. Prasanth Areekkara Poduvattil",
-    role: "Assistant Professor, SGPGI Hospital, Lucknow",
-  },
 ];
 
 const implementationHighlights = [
@@ -134,24 +109,6 @@ function AboutPage() {
           ))}
         </div>
       </Section>
-      <Section className="relative z-10 !pt-0">
-        <div className="mb-12 text-center">
-          <Eyebrow>Clinical leadership</Eyebrow>
-          <h2 className="mt-5 text-4xl font-bold md:text-5xl">Our Clinical Team</h2>
-          <p className="mx-auto mt-4 max-w-3xl text-muted-foreground">
-            Clinical validation of Dectrocel is held in SGPGIMS Lucknow, with specialist guidance
-            from experienced clinical leaders.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4">
-          {clinicalTeam.slice(0, 4).map((member) => (
-            <TeamCard key={member.name} {...member} />
-          ))}
-        </div>
-        <div className="mx-auto mt-8 max-w-md">
-          <TeamCard {...clinicalTeam[4]} />
-        </div>
-      </Section>
       <Section className="relative z-10">
         <div className="mb-14 max-w-2xl">
           <Eyebrow>Voices from the field</Eyebrow>
@@ -210,7 +167,7 @@ function AboutPage() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {tests.map((t) => (
             <div
-              key={t.name}
+              key={t.quote}
               className="rounded-2xl border border-white/70 bg-white/72 p-7 shadow-[0_22px_70px_-44px_rgba(8,145,178,0.55)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-200/80 hover:shadow-[0_28px_80px_-42px_rgba(8,145,178,0.78)]"
             >
               <div className="flex gap-1 text-cyan-glow">
@@ -219,15 +176,6 @@ function AboutPage() {
                 ))}
               </div>
               <p className="mt-5 text-foreground/90">"{t.quote}"</p>
-              <div className="mt-6 flex items-center gap-3">
-                <div className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-blue-glow to-cyan-glow font-semibold text-background">
-                  {t.initials}
-                </div>
-                <div>
-                  <div className="text-sm font-semibold">{t.name}</div>
-                  <div className="text-xs text-muted-foreground">{t.role}</div>
-                </div>
-              </div>
             </div>
           ))}
         </div>
